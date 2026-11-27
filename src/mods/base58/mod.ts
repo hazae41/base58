@@ -5,9 +5,6 @@ export namespace base58 {
   export const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
   export function encode(data: Uint8Array): string {
-    if (data.length === 0)
-      return ""
-
     let zeros = 0
 
     while (zeros < data.length && data[zeros] === 0)
@@ -25,9 +22,6 @@ export namespace base58 {
   }
 
   export function decode(text: string): Uint8Array {
-    if (text.length === 0)
-      return new Uint8Array(0)
-
     let zeros = 0
 
     while (zeros < text.length && text[zeros] === "1")
@@ -38,8 +32,14 @@ export namespace base58 {
 
     let value = BigInt(0)
 
-    for (let i = zeros; i < text.length; i++)
-      value = (value * 58n) + BigInt(alphabet.indexOf(text[i]))
+    for (let i = zeros; i < text.length; i++) {
+      const index = alphabet.indexOf(text[i])
+
+      if (index === -1)
+        throw new Error()
+
+      value = (value * 58n) + BigInt(index)
+    }
 
     return base16.decode("00".repeat(zeros) + value.toString(16))
   }

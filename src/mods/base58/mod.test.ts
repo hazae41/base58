@@ -1,4 +1,4 @@
-import { assert, test } from "@hazae41/phobos";
+import { assert, test, throws } from "@hazae41/phobos";
 import { base58 } from "./mod.ts";
 
 test("base58 random", async () => {
@@ -66,4 +66,14 @@ test("base58 #3", async () => {
   assert(encoded === "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump")
 
   assert(sourced.toHex() === decoded.toHex())
+})
+
+test("https://github.com/hazae41/base58/issues/1", async () => {
+  assert(base58.decode("6h8cQN").toHex() === "deadbeef")
+
+  assert(throws(() => base58.decode("6h8cQN\n")))
+  assert(throws(() => base58.decode("6h8c QN")))
+  assert(throws(() => base58.decode("6h8c0N")))
+
+  console.log(base58.encode(Uint8Array.fromHex("deadbeef")))
 })

@@ -21,7 +21,7 @@ import { base58 } from "@hazae41/base58"
 
 const text = base58.encode(Uint8Array.fromHex("deadbeef"))
 
-console.log(text) // Hny6RY5JvhT
+console.log(text) // 6h8cQN
 
 const data = base58.decode(text)
 ```
