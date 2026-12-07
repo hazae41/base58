@@ -21,7 +21,7 @@ export namespace base58 {
     return "1".repeat(zeros) + result
   }
 
-  export function decode(text: string): Uint8Array {
+  export function decode(text: string): Uint8Array<ArrayBuffer> {
     let zeros = 0
 
     while (zeros < text.length && text[zeros] === "1")
